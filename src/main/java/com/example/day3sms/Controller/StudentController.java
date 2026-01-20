@@ -6,6 +6,7 @@ import com.example.day3sms.Service.StudentService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
@@ -19,7 +20,7 @@ public class StudentController {
         return service.addStudent(student);
     }
     @GetMapping("/student")
-    public String getstudent(){
+    public String getstudent() {
         return "hello";
     }
 }
