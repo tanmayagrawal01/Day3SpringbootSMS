@@ -18,4 +18,8 @@ public class StudentController {
     public StudentModel addStudent(@RequestBody StudentModel student){
         return service.addStudent(student);
     }
+    @GetMapping("/student")
+    public String getstudent(){
+        return "hello";
+    }
 }
