@@ -3,11 +3,10 @@ package com.example.day3sms.Controller;
 import com.example.day3sms.Model.StudentModel;
 import com.example.day3sms.Repository.StudentRepository;
 import com.example.day3sms.Service.StudentService;
+import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 public class StudentController {
@@ -20,7 +19,15 @@ public class StudentController {
         return service.addStudent(student);
     }
     @GetMapping("/student")
-    public String getstudent() {
-        return "hello";
+    public List<StudentModel> getstudent() {
+        return service.getStudent();
+    }
+    @PutMapping("/updatestudent/{id}")
+    public StudentModel updateStudent(@PathVariable String id,@RequestBody StudentModel student){
+        return service.updateStudent(id,student);
+    }
+    @DeleteMapping("/deletestudent/{id}")
+    public void deleteStudent(@PathVariable String id){
+        service.deletestudent(id);
     }
 }
