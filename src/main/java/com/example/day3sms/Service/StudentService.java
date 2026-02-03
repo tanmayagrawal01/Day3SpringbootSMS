@@ -4,6 +4,7 @@ import com.example.day3sms.Model.StudentModel;
 import com.example.day3sms.Repository.StudentRepository;
 import com.example.day3sms.dto.StudentRequestDto;
 import com.example.day3sms.dto.StudentResponseDto;
+import com.example.day3sms.exception.StudentNotFound;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -41,7 +42,7 @@ public class StudentService {
     }
 
     public void deletestudent(String id){
-        StudentModel existing=repository.findById(id).orElseThrow(()-> new RuntimeException("No Student found"));
+        StudentModel existing=repository.findById(id).orElseThrow(()-> new StudentNotFound("No Student found"));
         repository.delete(existing);
     }
 }

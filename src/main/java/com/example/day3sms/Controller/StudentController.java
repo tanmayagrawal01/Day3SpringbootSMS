@@ -1,15 +1,14 @@
 package com.example.day3sms.Controller;
 
 import com.example.day3sms.Model.StudentModel;
-import com.example.day3sms.Repository.StudentRepository;
+//import com.example.day3sms.Repository.StudentRepository;
 import com.example.day3sms.Service.StudentService;
 import com.example.day3sms.dto.StudentRequestDto;
 import com.example.day3sms.dto.StudentResponseDto;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.bind.annotation.GetMapping;
-
-import java.util.List;
+//import org.springframework.web.bind.annotation.GetMapping;
+//import java.util.List;
 
 @RestController
 public class StudentController {
