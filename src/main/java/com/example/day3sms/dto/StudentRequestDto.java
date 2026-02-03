@@ -14,7 +14,6 @@ import org.springframework.data.mongodb.core.mapping.Document;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-@Document(collection = "students")
 public class StudentRequestDto {
     @NotBlank(message = "Name cannot be blank")
     private String name;

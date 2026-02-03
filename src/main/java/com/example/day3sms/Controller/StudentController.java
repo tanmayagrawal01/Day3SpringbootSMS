@@ -3,6 +3,8 @@ package com.example.day3sms.Controller;
 import com.example.day3sms.Model.StudentModel;
 import com.example.day3sms.Repository.StudentRepository;
 import com.example.day3sms.Service.StudentService;
+import com.example.day3sms.dto.StudentRequestDto;
+import com.example.day3sms.dto.StudentResponseDto;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,13 +18,14 @@ public class StudentController {
         this.service=service;
     }
     @PostMapping("/add-student")
-    public StudentModel addStudent(@Valid @RequestBody StudentModel student){
+    public StudentResponseDto addStudent(@Valid @RequestBody StudentRequestDto student){
         return service.addStudent(student);
     }
-    @GetMapping("/student")
-    public List<StudentModel> getstudent() {
-        return service.getStudent();
-    }
+//    @GetMapping("/student")
+//    public List<StudentResponseDto> getstudent() {
+//        return service.getStudent();
+//    }
+
     @PutMapping("/updatestudent/{id}")
     public StudentModel updateStudent(@PathVariable String id,@RequestBody StudentModel student){
         return service.updateStudent(id,student);
