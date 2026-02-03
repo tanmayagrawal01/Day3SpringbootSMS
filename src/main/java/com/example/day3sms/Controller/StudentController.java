@@ -3,6 +3,7 @@ package com.example.day3sms.Controller;
 import com.example.day3sms.Model.StudentModel;
 import com.example.day3sms.Repository.StudentRepository;
 import com.example.day3sms.Service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -15,7 +16,7 @@ public class StudentController {
         this.service=service;
     }
     @PostMapping("/add-student")
-    public StudentModel addStudent(@RequestBody StudentModel student){
+    public StudentModel addStudent(@Valid @RequestBody StudentModel student){
         return service.addStudent(student);
     }
     @GetMapping("/student")
